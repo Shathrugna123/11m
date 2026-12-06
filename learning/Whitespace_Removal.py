@@ -9,6 +9,7 @@ print(w)
 
 text = "I     love       machine       learning"
 words = text.split()
+print()
 print(words)
 result =" ".join(words)
 print(result)
