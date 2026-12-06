@@ -4,3 +4,7 @@ text = "Are you learning NLP? Yes! I am."
 
 result = re.sub(r'[^\w\s]', '', text)
 print(result)
+
+text1 = "Hello @dhiru! Python costs $500 & is 100% useful."
+result1 = re.sub(r'[^\w\s]', '', text1)
+print(result1)
