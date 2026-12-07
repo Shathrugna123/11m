@@ -1,6 +1,8 @@
+#Stopwords are commonly occurring words that may carry little useful information for certain NLP tasks.
 import nltk
 
 nltk.download('stopwords')
+
 
 from nltk.corpus import stopwords
 from nltk.tokenize import word_tokenize
