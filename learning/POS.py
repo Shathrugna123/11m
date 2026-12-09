@@ -14,3 +14,14 @@ print(pos_tags)
 
 for word , tag in pos_tags:
     print(word, "-->",pos_tags)
+
+import spacy
+
+nlp = spacy.load("en_core_web_sm")
+
+sentence = input()
+
+doc = nlp(sentence)
+
+for token in doc:
+    print(token.text, token.pos_, token.tag_)
