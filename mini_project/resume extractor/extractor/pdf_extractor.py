@@ -1,10 +1,15 @@
-import fitz  # PyMuPDF
+
+import fitz
 
 def extract_text_from_pdf(pdf_path):
-    docs = fitz.open(pdf_path)
 
-    for page in docs:
-        text = page.get_text()
-        print(text)
+    doc = fitz.open(pdf_path)
 
-    docs.close()
+    text = ""
+
+    for page in doc:
+        text += page.get_text() + "\n"
+
+    doc.close()
+
+    return text

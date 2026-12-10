@@ -1,11 +1,16 @@
 
 import json
 
-from candidate_extractor import extract_candidate_info
-from skill_extractor import extract_skills
-from education_extractor import extract_education
-from experience_extractor import extract_experience
-from project_extractor import extract_projects
+from extractor.resume_input import get_resume_path
+from extractor.pdf_extractor import extract_text_from_pdf
+from extractor.docx_extractor import extract_text_from_docx
+from extractor.text import preprocess_text
+
+from extractor.candidate_extractor import extract_candidate_info
+from extractor.skill_extractor import extract_skills
+from extractor.education_extractor import extract_education
+from extractor.experience_extractor import extract_experience
+from extractor.project_extractor import extract_projects
 
 
 def create_resume_output(text):
@@ -21,34 +26,23 @@ def create_resume_output(text):
     return resume_data
 
 
-# Sample resume
-resume_text = """
-Dhiru
-Email: dhiru@gmail.com
-Location: Bangalore
+if __name__ == "__main__":
 
-EDUCATION
-B.Tech in Computer Science
-REVA University
-2023 - 2027
-CGPA: 8.2
+    file_path = get_resume_path()
 
-SKILLS
-Python, Django, MySQL, Machine Learning
+    if file_path.suffix.lower() == ".pdf":
+        raw_text = extract_text_from_pdf(file_path)
 
-WORK EXPERIENCE
-Python Developer
-ABC Technologies
-Jan 2025 - Dec 2025
-Developed REST APIs using Django.
+    elif file_path.suffix.lower() == ".docx":
+        raw_text = extract_text_from_docx(file_path)
 
-PROJECTS
-JobFit AI
-An intelligent recruitment platform.
-Technologies: Python, Django, spaCy
-GitHub: github.com/example/jobfit
-"""
+    else:
+        raise ValueError("TXT extraction is not implemented yet.")
 
-result = create_resume_output(resume_text)
+    clean_text = preprocess_text(raw_text)
 
-print(json.dumps(result, indent=4))
+    result = create_resume_output(clean_text)
+
+    print("\n========== RESUME ANALYSIS ==========\n")
+
+    print(json.dumps(result, indent=4))
